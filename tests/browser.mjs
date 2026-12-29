@@ -13,7 +13,7 @@ try{
   const context=await browser.newContext({viewport,reducedMotion:"reduce"});
   const page=await context.newPage(),errors=[],external=[],writes=[];
   page.on("pageerror",e=>errors.push(String(e)));page.on("request",r=>{if(!r.url().startsWith(base+"/"))external.push(r.url());if(r.method()!=="GET")writes.push(r.method())});
-  await page.goto(base);
+  await page.goto(base+"/booking.html");
   await page.getByRole("heading",{name:"The appointment sandbox"}).waitFor();
   assert.equal(await page.locator("#active-count").textContent(),"0");
   await page.screenshot({path:"test-results/start-"+viewport.width+".png",fullPage:true});
@@ -50,12 +50,30 @@ try{
   await page.getByRole("button",{name:"Run a double-booking scenario"}).click();
   assert.match(await page.locator("#feedback").textContent(),/rejected/);
   assert.equal(await page.locator("#active-count").textContent(),"1");
-  const separate=await browser.newContext();const p2=await separate.newPage();await p2.goto(base);assert.equal(await p2.locator("#active-count").textContent(),"0");await separate.close();
+  const separate=await browser.newContext();const p2=await separate.newPage();await p2.goto(base+"/booking.html");assert.equal(await p2.locator("#active-count").textContent(),"0");await separate.close();
   assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);
   await page.reload();assert.equal(await page.locator("#active-count").textContent(),"0");
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   assert.equal(await page.locator("input,textarea,form").count(),0);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(writes,[]);
+  // Gallery routes and controls
+  await page.goto(base);
+  assert.equal(await page.locator("article").count(),15);
+  await page.locator("article button").first().click();
+  await page.locator("#likes").click();
+  assert.equal(await page.locator("article").count(),1);
+  await page.locator("#likes").click();
+  for(const link of (await page.locator("article a").evaluateAll(els=>els.map(el=>el.href))).slice(0,14)){
+    await page.goto(link);
+    await page.locator(".action").waitFor();
+    await page.locator("fieldset").first().locator("button").nth(1).click();
+    await page.locator(".action").click();
+    assert.match(await page.locator("[role=status]").innerText(),/₽/);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),link);
+    await page.locator("[role=status] button").click();
+  }
+  assert.deepEqual(errors,[]);
+  console.log("Gallery passed",viewport);
   await context.close();console.log("Browser passed",viewport);
  }
 }finally{await browser?.close();proc.kill()}

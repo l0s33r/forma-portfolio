@@ -1,35 +1,13 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="An isolated engineering sandbox for appointment booking, stale calendars and double-booking prevention. Synthetic data only. Not a real booking service.">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; font-src 'self'">
-<meta name="theme-color" content="#f4f2ed"><title>Between — Booking Sandbox / Engineering Demo</title>
-<link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="./style.css"><script src="./app.mjs" type="module"></script></head>
-<body><a class="skip" href="#sandbox">Skip to booking sandbox</a>
-<header class="header"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="24" r="13" fill="#c7b5d2"/><circle cx="31" cy="24" r="13" fill="#a9c7ac"/><path d="M24 13a13 13 0 0 1 0 22 13 13 0 0 1 0-22" fill="#354b3c"/></svg><div><b>between.</b><span>BOOKING LAB</span></div></div><div class="header-tag"><i></i> DEMO ENVIRONMENT</div></header>
-<div class="demo-strip" role="note"><strong>SIMULATION ONLY</strong><span>All times and appointments are synthetic. Nothing is booked, sent, paid or saved outside this page.</span></div>
-<main>
-<section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="dot"></span> ENGINEERING CASE / 01</p><h1>One calendar.<br><em>Two clients.</em><br>Zero collisions.</h1><p class="lead">Try a complete appointment flow, then see what happens when two simulated clients choose the same time. A small, observable model of reservation correctness.</p><div class="hero-actions"><a class="primary" href="#sandbox">Try the sandbox <span>↓</span></a><button id="run-race-top" class="ghost" type="button">Run conflict demo <span>↗</span></button></div></div><div class="hero-art" aria-hidden="true"><div class="art-ring art-ring-one"></div><div class="art-ring art-ring-two"></div><div class="art-card art-a"><span>CLIENT A</span><b>10:00</b><i>HOLD</i></div><div class="art-card art-b"><span>CLIENT B</span><b>10:00</b><i>CONFLICT</i></div><div class="art-center"><span>r01 → r02</span><strong>1 slot</strong><small>ONE SOURCE OF TRUTH</small></div><span class="art-code">[ A ∩ B = ∅ ]</span></div></section>
-<section id="sandbox" class="workspace" aria-labelledby="sandbox-heading">
-  <div class="workspace-head"><div><p class="eyebrow">01 / PLAY THE FLOW</p><h2 id="sandbox-heading">The appointment sandbox</h2><p>Choose a time, hold it, confirm or cancel. Switch clients to explore stale availability.</p></div><button id="reset" class="ghost" type="button">↺ Reset sandbox</button></div>
-  <div class="stats"><div><span>Shared calendar revision</span><strong id="revision">r01</strong><small>increments on state changes</small></div><div><span>Virtual clock</span><strong id="clock">+00 min</strong><button id="advance" class="small" type="button">Advance 15 min</button></div><div><span>Active appointments</span><strong id="active-count">0</strong><small>held or confirmed</small></div></div>
-  <div class="grid">
-    <article class="panel calendar" aria-labelledby="calendar-title"><div class="panel-head"><div><p class="eyebrow">02 / CALENDAR</p><h3 id="calendar-title">Choose a synthetic time</h3></div><div class="client-toggle" aria-label="Simulated client"><button id="client-a" aria-label="Client A" aria-pressed="true" type="button"><span>A</span> Client A</button><button id="client-b" aria-label="Client B" aria-pressed="false" type="button"><span>B</span> Client B</button></div></div>
-      <div id="view-state" role="status" class="view-state"><span id="view-revision">View r01 · fresh</span><button id="refresh" type="button" class="small">Refresh calendar ↻</button></div>
-      <h4>1. Choose a demo day</h4><div id="days" class="day-grid" aria-label="Synthetic days"></div>
-      <h4>2. Select a session length</h4><div class="duration-grid" aria-label="Session duration"><button id="duration-60" aria-pressed="true" type="button">60 min <small>Standard</small></button><button id="duration-80" aria-pressed="false" type="button">80 min <small>Extended</small></button></div>
-      <h4>3. Choose a start time</h4><div id="slots" class="slot-grid" aria-label="Available slots"></div><div class="legend"><span><i class="available-dot"></i> Available</span><span><i class="blocked-dot"></i> Unavailable</span><span><i class="chosen-dot"></i> Selected</span></div>
-      <div id="selected" class="selected"><div><span>Selection</span><strong id="selection-text">No time selected</strong></div><button id="hold" type="button" class="primary" disabled>Hold demo slot</button></div><p class="fine">A held slot expires after 15 <strong>virtual</strong> minutes. Nothing here is real.</p>
-      <div id="feedback" class="feedback" role="status" aria-live="polite">Select an available slot for Client A.</div>
-    </article>
-    <article class="panel reservation" aria-labelledby="reservation-title"><p class="eyebrow">03 / RESERVATIONS</p><h3 id="reservation-title">Shared state</h3><p class="muted">Both clients see one authoritative set of active intervals. Switch between their local calendar snapshots.</p>
-      <div id="client-cards" class="client-cards"></div>
-      <div class="flow"><h4>State machine</h4><div class="flow-line"><span>AVAILABLE</span><b>→</b><span>HELD</span><b>→</b><span>CONFIRMED</span></div><p>Cancel or expire a hold to release its entire interval. A stale selection is checked again at commit time.</p></div>
-      <button id="race" type="button" class="race">Run a double-booking scenario <span>↗</span></button><p class="fine">Starts a fresh simulation: both clients select the same slot, A holds first, B receives a conflict.</p>
-    </article>
-  </div>
-  <article class="panel audit"><div class="panel-head"><div><p class="eyebrow">04 / OBSERVE</p><h3>Event log</h3><p class="muted">A transparent timeline of the mock state transitions. Nothing is transmitted or stored.</p></div><span class="mono-tag">IN-MEMORY / TRACE</span></div><div class="log-scroll"><ol id="events" aria-label="Simulation event log"></ol></div></article>
-</section>
-<section class="case"><p class="eyebrow">05 / ENGINEERING NOTES</p><h2>What the demo illustrates.</h2><div class="case-grid"><article><span>01.</span><h3>Availability is a snapshot.</h3><p>Two simulated clients can both see the same slot as available. A stale view is not authority to reserve it.</p></article><article><span>02.</span><h3>Write-time validation.</h3><p>The mock engine checks the complete 60/80-minute interval and rejects any overlap with active holds or appointments. Its single in-memory write models a server-side transaction, not a real server.</p></article><article><span>03.</span><h3>Failure is visible.</h3><p>Conflict, hold expiry, cancellation and confirmation are explicit outcomes with a revision and trace. Reloading resets everything; separate tabs and devices are intentionally isolated.</p></article></div></section>
-</main><footer><b>between.</b><p>Portfolio engineering sandbox · synthetic data only · no real service, appointments, communications, payments, accounts, analytics or external integrations.</p><span>DEMO / v1.0</span></footer>
-<noscript><p class="demo-strip">JavaScript is required for the local simulation. It does not contact a booking service.</p></noscript></body></html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Форма — каталог шаблонов</title
+  ><link rel="stylesheet" href="gallery.css" />
+  <link rel="icon" href="mark.svg">
+  <script type="module" src="gallery.mjs"></script>
+  <body>
+    <main></main>
+  </body>
+</html>
