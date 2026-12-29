@@ -1,24 +1,27 @@
-# Форма — каталог интерактивных шаблонов
+# Форма (Forma) — interactive template gallery
 
-[Открыть каталог](https://l0s33r.github.io/psy-booking-demo/)
 
-15 статических демо. Фильтруйте карточки по нише, сохраняйте избранное в текущей вкладке и отправляйте прямые ссылки на примеры. Все цены, заказы и записи вымышлены. Заявки никуда не отправляются.
+**English** · [Русский](README.ru.md)
 
-- Еда — кофейня и пиццерия.
-- Авто — автосалон и шиномонтаж.
-- Досуг — компьютерный клуб, горные туры, фитнес и керамика.
-- Услуги — фотостудия, жилой квартал, груминг и [исходная песочница онлайн-записи на английском](https://l0s33r.github.io/psy-booking-demo/booking.html).
-- Магазины — цветы, винил и светильники.
+[Open the gallery](https://l0s33r.github.io/psy-booking-demo/)
 
-## Локальная разработка
+15 static demos. Filter cards by niche, save favourites in the current tab and share direct example links. All prices, orders and bookings are fictional. No requests are submitted anywhere.
 
-Node.js 22+, Python 3.11+ (команды python и python3), Chromium.
+- Food — coffee shop and pizzeria.
+- Auto — dealership and tyre service.
+- Leisure — gaming lounge, mountain tours, fitness and ceramics.
+- Services — photo studio, residential development, grooming and the [original English-language online-booking sandbox](https://l0s33r.github.io/psy-booking-demo/booking.html).
+- Shops — flowers, vinyl and lighting.
+
+## Local development
+
+Node.js 22+, Python 3.11+ (`python` and `python3` commands), Chromium.
 
 ```sh
 python3 -m http.server 8765 --bind 127.0.0.1 --directory docs
 ```
 
-В отдельном терминале запустите проверки.
+Run the checks in a separate terminal.
 
 ```sh
 npm test
@@ -27,6 +30,6 @@ npx playwright install chromium
 node tests/browser.mjs
 ```
 
-Тесты браузера запускают отдельный сервер на порту 8770. В подготовленной облачной среде используйте PLAYWRIGHT_BROWSERS_PATH=0 node tests/browser.mjs с системным Chromium.
+Browser tests start a separate server on port 8770. In the prepared cloud environment, use `PLAYWRIGHT_BROWSERS_PATH=0 node tests/browser.mjs` with system Chromium.
 
-GitHub Pages публикует docs из main без сборки. Каталог и конфигураторы находятся в gallery.mjs, стили в gallery.css, иллюстрации в art.mjs. Локальные шрифты Manrope и Unbounded распространяются по OFL, лицензии лежат рядом с файлами шрифтов.
+GitHub Pages publishes `docs` from main without a build. The gallery and configurators are in `gallery.mjs`, styles in `gallery.css`, and illustrations in `art.mjs`. Local Manrope and Unbounded fonts are distributed under the OFL; licences are next to their font files.
