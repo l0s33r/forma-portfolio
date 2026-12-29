@@ -7,6 +7,18 @@
 
 15 responsive single-page websites. Filter cards by niche, save favourites in the current tab and share direct example links. All prices, orders and bookings are fictional. No requests are submitted anywhere.
 
+## Screenshots
+
+![Desktop gallery with the coffee shop and car dealership previews](screenshots/gallery.jpg)
+
+<p>
+  <img src="screenshots/flora.jpg" width="32%" alt="Florist">
+  <img src="screenshots/play.jpg" width="32%" alt="Gaming lounge">
+  <img src="screenshots/booking.jpg" width="32%" alt="Online psychologist">
+</p>
+
+## Templates
+
 - Food — coffee shop and pizzeria.
 - Auto — dealership and tyre service.
 - Leisure — gaming lounge, mountain tours, fitness and ceramics.
