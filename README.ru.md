@@ -2,7 +2,7 @@
 
 [English](README.md) · **Русский**
 
-[Открыть каталог](https://l0s33r.github.io/psy-booking-demo/)
+[Открыть каталог](https://l0s33r.github.io/forma-portfolio/)
 
 15 адаптивных одностраничных сайтов. Фильтруйте карточки по нише, сохраняйте избранное в текущей вкладке и отправляйте прямые ссылки на примеры. Все цены, заказы и записи вымышлены. Заявки никуда не отправляются.
 
@@ -45,7 +45,7 @@ node tests/browser.mjs
 
 ## Структура сайта
 
-GitHub Pages публикует `docs` из `main` без сборки. Пример прямой ссылки — [кофейня](https://l0s33r.github.io/psy-booking-demo/?site=brew). Старые ссылки с решёткой тоже работают. [Исходная песочница](https://l0s33r.github.io/psy-booking-demo/booking.html) доступна отдельно.
+GitHub Pages публикует `docs` из `main` без сборки. Пример прямой ссылки — [кофейня](https://l0s33r.github.io/forma-portfolio/?site=brew). Старые ссылки с решёткой тоже работают. [Исходная песочница](https://l0s33r.github.io/forma-portfolio/booking.html) доступна отдельно.
 
 - В `sites.mjs` находятся описания, цены и настройки брендов. В `features.mjs` — расписания, памятки и сравнения.
 - `gallery.mjs` выводит каталог и страницы, `gallery.css` задаёт оформление. За пробные заявки и корзину отвечает `order.mjs`.

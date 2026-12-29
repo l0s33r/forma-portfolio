@@ -3,7 +3,7 @@
 
 **English** · [Русский](README.ru.md)
 
-[Open the gallery](https://l0s33r.github.io/psy-booking-demo/)
+[Open the gallery](https://l0s33r.github.io/forma-portfolio/)
 
 15 responsive single-page websites. Filter cards by niche, save favourites in the current tab and share direct example links. All prices, orders and bookings are fictional. No requests are submitted anywhere.
 
@@ -46,7 +46,7 @@ Browser tests start a separate server on port 8770. In the prepared cloud enviro
 
 ## Site structure
 
-GitHub Pages serves `docs` from `main` without a build. Open [the coffee shop](https://l0s33r.github.io/psy-booking-demo/?site=brew) or use any site ID in the query. Old hash links still work. The [original booking sandbox](https://l0s33r.github.io/psy-booking-demo/booking.html) remains separate.
+GitHub Pages serves `docs` from `main` without a build. Open [the coffee shop](https://l0s33r.github.io/forma-portfolio/?site=brew) or use any site ID in the query. Old hash links still work. The [original booking sandbox](https://l0s33r.github.io/forma-portfolio/booking.html) remains separate.
 
 - `sites.mjs` defines the brands, content and prices. `features.mjs` adds schedules, guides and comparisons.
 - `gallery.mjs` renders the gallery and landing pages. `gallery.css` defines the layouts. `order.mjs` handles local bookings and carts.
